@@ -1,5 +1,7 @@
 #!/bin/sh
 set -e
-appid=570
+gra=$(cat steam/gra.json)
+appid=$(echo "$gra" | jq .appid)
+nazwa=$(echo "$gra" | jq -r .nazwa)
 dane=$(curl -fsS --max-time 20 "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=$appid")
-echo "Steam $appid | gracze teraz: $(echo "$dane" | jq .response.player_count)"
+echo "$nazwa | gracze teraz: $(echo "$dane" | jq .response.player_count)"
